@@ -71,10 +71,10 @@
         "name": "Hora de observación"
       },
       "sunrise": {
-        "name": "Amanecer"
+        "name": "Salida del Sol"
       },
       "sunset": {
-        "name": "Atardecer"
+        "name": "Puesta del Sol"
       },
       "cloud_base": {
         "name": "Altura de la base de las nubes"
@@ -179,7 +179,7 @@
         "name": "Recorrido del viento"
       },
       "storm_rain": {
-        "name": "Lluvia acumulada del episodio"
+        "name": "Lluvia del episodio"
       },
       "rain_total": {
         "name": "Lluvia total"

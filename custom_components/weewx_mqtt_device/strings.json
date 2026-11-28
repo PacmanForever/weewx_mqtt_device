@@ -179,7 +179,7 @@
         "name": "Wind run"
       },
       "storm_rain": {
-        "name": "Rain accumulated during the storm episode"
+        "name": "Rain in the storm episode"
       },
       "rain_total": {
         "name": "Total rain"

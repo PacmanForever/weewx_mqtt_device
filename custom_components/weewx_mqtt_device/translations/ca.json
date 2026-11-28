@@ -71,10 +71,10 @@
         "name": "Hora de l'observació"
       },
       "sunrise": {
-        "name": "Sortida del sol"
+        "name": "Sortida del Sol"
       },
       "sunset": {
-        "name": "Posta del sol"
+        "name": "Posta del Sol"
       },
       "cloud_base": {
         "name": "Altura de la base dels núvols"
@@ -179,7 +179,7 @@
         "name": "Recorregut del vent"
       },
       "storm_rain": {
-        "name": "Pluja acumulada de l'episodi"
+        "name": "Pluja de l'episodi"
       },
       "rain_total": {
         "name": "Pluja total"

@@ -227,11 +227,9 @@ class WeeWxOptionsFlow(config_entries.OptionsFlow):
                 CONF_TOPIC_PREFIX,
                 default=settings[CONF_TOPIC_PREFIX],
             ): str,
+            vol.Optional(CONF_CLEANUP_STALE_ENTITIES, default=False): bool,
         }
         schema.update(_unit_schema(settings, self.hass.config.units))
-        schema[
-            vol.Optional(CONF_CLEANUP_STALE_ENTITIES, default=False)
-        ] = bool
         return self.async_show_form(
             step_id="init",
             data_schema=vol.Schema(schema),

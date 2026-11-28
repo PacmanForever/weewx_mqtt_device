@@ -1,6 +1,6 @@
 # WeeWX MQTT Device
 
-> **BETA — v0.5.3:** This integration is in beta. Features and configuration may change; use it in production at your discretion and report issues through GitHub.
+> **Stable release — v0.5.4.**
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://hacs.xyz/)
 [![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FPacmanForever%2Fweewx_mqtt_device%2Fmain%2Fcustom_components%2Fweewx_mqtt_device%2Fmanifest.json&query=%24.version&label=version)](https://github.com/PacmanForever/weewx_mqtt_device)
@@ -50,6 +50,8 @@ The supplied mapping's suffixes are used beneath the prefix. For example, prefix
 ## Supported WeeWX parameters
 
 The integration subscribes to the fixed topic suffixes below under each station's configured prefix. For example, prefix `weewx/home` plus suffix `outTemp_C` subscribes to `weewx/home/outTemp_C`. Only these mapped parameters are supported; arbitrary unlisted WeeWX topics are not discovered automatically.
+
+By default, ambient weather readings describe outdoor conditions. Only observations explicitly named as indoor (`indoor_temperature`, `indoor_humidity`, and `indoor_dew_point`) use indoor readings. Derived values such as apparent temperature, heat index, wind chill, and outdoor dew point are based on outdoor inputs.
 
 An entity is added to Home Assistant only after its first valid MQTT value. A valid `0` or `false` still creates it. A field that is never published does not create an entity. A malformed payload before the first valid value is logged and ignored; after creation, a malformed payload makes that entity **Unavailable**. If a topic goes quiet, the entity keeps its last valid state; there is no stale-data timeout. The mapping is per station, so each configured prefix creates independent entities and values.
 
@@ -128,5 +130,3 @@ CI combines unit and component coverage and enforces a minimum of 95%.
 ## License
 
 GNU General Public License v3.0. See [LICENSE](LICENSE).
-
-**Release status: BETA — v0.5.3.**

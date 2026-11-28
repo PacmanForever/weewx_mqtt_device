@@ -188,6 +188,10 @@ async def test_options_flow_saves_station_settings_and_units(
     )
     entry.add_to_hass(hass)
     result = await hass.config_entries.options.async_init(entry.entry_id)
+    field_names = [marker.schema for marker in result["data_schema"].schema]
+    assert field_names.index(CONF_CLEANUP_STALE_ENTITIES) == (
+        field_names.index(CONF_TOPIC_PREFIX) + 1
+    )
 
     user_input = {
         CONF_DEVICE_NAME: "Home weather",
