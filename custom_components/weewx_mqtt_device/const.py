@@ -7,6 +7,7 @@ from dataclasses import dataclass
 
 DOMAIN = "weewx_mqtt_device"
 CONF_DEVICE_NAME = "device_name"
+CONF_CLEANUP_STALE_ENTITIES = "cleanup_stale_entities"
 CONF_TOPIC_PREFIX = "topic_prefix"
 MODEL = "Weewx MQTT"
 MANUFACTURER = "@pacmanforever"
@@ -24,6 +25,7 @@ class Observation:
     default_unit: str | None = None
     precision: int | None = None
     device_class: str | None = None
+    diagnostic: bool = False
 
 
 def observation_unit(
@@ -49,11 +51,13 @@ def normalize_unit_choice(unit_type: str, unit: str | None) -> str | None:
 
 
 OBSERVATIONS = (
-    Observation("battery_ok", "txBatteryStatus", "binary"),
-    Observation("observation_datetime", "dateTime", "datetime"),
-    Observation("observation_time", "dateTime", "time"),
-    Observation("sunrise", "sunrise", "clock"),
-    Observation("sunset", "sunset", "clock"),
+    Observation("battery_ok", "txBatteryStatus", "binary", diagnostic=True),
+    Observation(
+        "observation_datetime", "dateTime", "datetime", diagnostic=True
+    ),
+    Observation("observation_time", "dateTime", "time", diagnostic=True),
+    Observation("sunrise", "sunrise", "clock", diagnostic=True),
+    Observation("sunset", "sunset", "clock", diagnostic=True),
     Observation(
         "cloud_base",
         "cloudbase_meter",
@@ -317,17 +321,20 @@ OBSERVATIONS = (
         default_unit="V",
         precision=2,
         device_class="voltage",
+        diagnostic=True,
     ),
     Observation(
         "outdoor_sensor_battery_status",
         "outTempBatteryStatus",
         precision=0,
+        diagnostic=True,
     ),
     Observation(
         "signal_reception",
         "rxCheckPercent",
         default_unit="%",
         precision=0,
+        diagnostic=True,
     ),
     Observation("forecast_rule", "forecastRule", precision=0),
     Observation("trend_icon", "trendIcon", precision=0),
@@ -348,16 +355,29 @@ OBSERVATIONS = (
         default_unit="min",
         precision=0,
         device_class="duration",
+        diagnostic=True,
     ),
     Observation("storm_start", "stormStart", "datetime"),
-    Observation("rain_alarm", "rainAlarm", "binary", device_class="problem"),
-    Observation("inside_alarm", "insideAlarm", "binary", device_class="problem"),
-    Observation("outside_alarm_1", "outsideAlarm1", "binary", device_class="problem"),
-    Observation("outside_alarm_2", "outsideAlarm2", "binary", device_class="problem"),
-    Observation("delay", "delay", precision=0),
-    Observation("pointer", "ptr", precision=0),
-    Observation("status", "status", precision=0),
-    Observation("unit_system_code", "usUnits", precision=0),
+    Observation(
+        "rain_alarm", "rainAlarm", "binary", device_class="problem",
+        diagnostic=True,
+    ),
+    Observation(
+        "inside_alarm", "insideAlarm", "binary", device_class="problem",
+        diagnostic=True,
+    ),
+    Observation(
+        "outside_alarm_1", "outsideAlarm1", "binary", device_class="problem",
+        diagnostic=True,
+    ),
+    Observation(
+        "outside_alarm_2", "outsideAlarm2", "binary", device_class="problem",
+        diagnostic=True,
+    ),
+    Observation("delay", "delay", precision=0, diagnostic=True),
+    Observation("pointer", "ptr", precision=0, diagnostic=True),
+    Observation("status", "status", precision=0, diagnostic=True),
+    Observation("unit_system_code", "usUnits", precision=0, diagnostic=True),
 )
 
 UNIT_CHOICES = {

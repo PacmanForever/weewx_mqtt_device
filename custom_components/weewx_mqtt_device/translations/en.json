@@ -29,6 +29,7 @@
         "data": {
           "device_name": "Station device name",
           "topic_prefix": "MQTT topic prefix",
+          "cleanup_stale_entities": "Clean up stale entities (no updates for more than 24 hours)",
           "unit_temperature": "Temperature unit",
           "unit_distance": "Cloud base unit",
           "unit_pressure": "Atmospheric pressure unit",
@@ -127,7 +128,7 @@
         "name": "Wind gust"
       },
       "wind_direction_degrees": {
-        "name": "Wind direction in degrees"
+        "name": "Wind direction (degrees)"
       },
       "wind_direction": {
         "name": "Wind direction"
@@ -172,13 +173,13 @@
         "name": "10-minute wind speed"
       },
       "wind_gust_direction": {
-        "name": "Wind gust direction"
+        "name": "Wind gust direction (degrees)"
       },
       "wind_run": {
         "name": "Wind run"
       },
       "storm_rain": {
-        "name": "Storm rain"
+        "name": "Rain accumulated during the storm episode"
       },
       "rain_total": {
         "name": "Total rain"
@@ -205,7 +206,7 @@
         "name": "Signal reception"
       },
       "forecast_rule": {
-        "name": "Forecast rule"
+        "name": "Forecast rule code"
       },
       "trend_icon": {
         "name": "Trend icon"

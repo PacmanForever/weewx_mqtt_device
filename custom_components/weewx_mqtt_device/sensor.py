@@ -13,6 +13,7 @@ from homeassistant.components.sensor import (
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
+from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import (
@@ -59,6 +60,9 @@ class WeeWxSensor(SensorEntity):
         description = SensorEntityDescription(
             key=observation.key,
             translation_key=observation.key,
+            entity_category=(
+                EntityCategory.DIAGNOSTIC if observation.diagnostic else None
+            ),
             device_class=(
                 SensorDeviceClass(observation.device_class)
                 if observation.device_class

@@ -8,6 +8,7 @@ from unittest.mock import AsyncMock, Mock, patch
 import pytest
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
+from homeassistant.helpers.entity import EntityCategory
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 from pytest_homeassistant_custom_component.plugins import enable_custom_integrations
 
@@ -246,10 +247,59 @@ def test_entities_use_station_device_metadata_and_force_rain_updates(hass):
     battery = next(item for item in OBSERVATIONS if item.kind == "binary")
     binary_sensor = WeeWxBinarySensor(runtime, entry, battery, settings)
     assert binary_sensor.entity_description.device_class.value == "battery"
+    assert binary_sensor.entity_category is EntityCategory.DIAGNOSTIC
     assert not binary_sensor.available
     runtime.values["battery_ok"] = False
     assert binary_sensor.available
     assert binary_sensor.is_on is False
+
+
+def test_station_diagnostics_are_categorized_without_hiding_weather_sensors(hass):
+    """Station health and publisher status belong under Home Assistant diagnostics."""
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        data={CONF_DEVICE_NAME: "Garden", CONF_TOPIC_PREFIX: "weewx/garden"},
+        unique_id="garden",
+    )
+    runtime = StationRuntime(hass, entry)
+    settings = {**entry.data, **entry.options}
+    diagnostic_keys = {
+        "observation_datetime",
+        "observation_time",
+        "sunrise",
+        "sunset",
+        "console_battery_voltage",
+        "outdoor_sensor_battery_status",
+        "signal_reception",
+        "archive_interval",
+        "delay",
+        "pointer",
+        "status",
+        "unit_system_code",
+        "rain_alarm",
+        "inside_alarm",
+        "outside_alarm_1",
+        "outside_alarm_2",
+    }
+
+    entities = [
+        (
+            WeeWxBinarySensor(runtime, entry, observation, settings)
+            if observation.kind == "binary"
+            else WeeWxSensor(runtime, entry, observation, settings)
+        )
+        for observation in OBSERVATIONS
+        if observation.key in diagnostic_keys | {"battery_ok", "outdoor_temperature"}
+    ]
+
+    categories = {
+        entity._observation.key: entity.entity_category for entity in entities
+    }
+    assert categories["battery_ok"] is EntityCategory.DIAGNOSTIC
+    assert categories["outdoor_temperature"] is None
+    assert all(
+        categories[key] is EntityCategory.DIAGNOSTIC for key in diagnostic_keys
+    )
 
 
 @pytest.mark.asyncio

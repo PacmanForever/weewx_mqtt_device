@@ -6,7 +6,7 @@ Project requirements for the WeeWX MQTT Home Assistant integration.
 
 - **Display name**: WeeWX MQTT Device
 - **Domain**: `weewx_mqtt_device`
-- **Version**: `0.5.2` (GitHub tag/release `v0.5.2`)
+- **Version**: `0.5.3` (GitHub tag/release `v0.5.3`)
 - **Minimum supported Home Assistant version**: [TODO]
 - **Maintainers/code owners**: `@PacmanForever`
 
@@ -53,6 +53,7 @@ Project requirements for the WeeWX MQTT Home Assistant integration.
 - **Weather observations and units**: WeeWX payloads do not include units in the payload, so use units encoded in topic suffixes as source units. Ask for output units during initial station setup and allow changing them later. For new stations, default output units from Home Assistant's global unit system: metric uses °C, m, hPa, mm, mm/h, and m/s; US customary uses °F, ft, inHg, in, in/h, and mph. Keep saved per-station units unchanged if Home Assistant's global unit system later changes. Convert from the source units to the selected output unit. Select one unit per physical measurement type, shared by all observations of that type (for example, wind speed and gust); rain rate has its own unit type.
 - **Configurable entity metadata**: Device name is selected by the user; model is `Weewx MQTT`; manufacturer is `@pacmanforever`.
 - **Update, availability, and stale-data behavior**: Create mapped entities only after their topic publishes a valid value; valid zero/false values count. A malformed value before creation is logged and ignored; after creation it makes that entity unavailable. A silent topic leaves the last valid state in place (no stale timeout); fields never published do not appear. Preserve repeated updates for rain in the last interval.
+- **Entity categories**: Categorize station-health, station-time, alarm, and publisher-status entities (battery status, observation timestamps, sunrise and sunset times, signal reception, archive interval, console battery voltage, alarm statuses, and publisher diagnostics) as Home Assistant diagnostics. Keep weather measurements and forecasts in the regular entity section.
 - **Connection and malformed-message error handling**: Depend on Home Assistant's MQTT integration for broker status; log malformed payloads and mark the affected entity unavailable.
 
 ### Initial observation mapping
@@ -67,7 +68,7 @@ Use the following mapping as the initial configuration for each station. Topic s
 | Sunrise | `weewx/sunrise` | Unix timestamp; local time as `HH:MM`. |
 | Sunset | `weewx/sunset` | Unix timestamp; local time as `HH:MM`. |
 | Cloud base | `weewx/cloudbase_meter` | Source metres; default to m in metric or ft in US customary; round to 0 decimal places. |
-| Forecast icon index | `weewx/forecastIcon` | Numeric index; round to 0 decimal places. |
+| Forecast icon code | `weewx/forecastIcon` | Raw numeric code for the station's forecast icon; do not convert it to an icon or text description. |
 | Outdoor temperature | `weewx/outTemp_C` | Source °C; output in Home Assistant's temperature unit; round to 1 decimal place. |
 | Heat index | `weewx/heatindex_C` | Source °C; output in Home Assistant's temperature unit; round to 1 decimal place. |
 | Wind chill | `weewx/windchill_C` | Source °C; output in Home Assistant's temperature unit; round to 1 decimal place. |
@@ -105,14 +106,15 @@ The publisher can also emit the following numeric fields. Create an entity only 
 | 10-minute wind speed | `windSpeed10_kph` | Convert from km/h using the shared wind-speed setting. |
 | Wind gust direction | `windGustDir` | Degrees. |
 | Wind run | `windrun_km` | Kilometres (`km`). |
-| Storm rain | `stormRain_cm` | Source cm; default to mm in metric or inches in US customary. |
+| Rain in storm episode | `stormRain_cm` | Rain accumulated during the storm episode; source cm; default to mm in metric or inches in US customary. |
 | Total rain | `rainTotal` | Raw numeric value; the topic does not identify its unit. |
 | Evapotranspiration | `ET_cm` | Source cm; default to mm in metric or inches in US customary. |
 | Daily/monthly/yearly evapotranspiration | `dayET`, `monthET`, `yearET` | Raw numeric values; the topics do not identify their units. |
 | Console battery voltage | `consBatteryVoltage_volt` | Volts (`V`). |
 | Outdoor sensor battery status | `outTempBatteryStatus` | Raw numeric status code. |
 | Signal reception | `rxCheckPercent` | Percent (`%`). |
-| Forecast rule / trend icon | `forecastRule`, `trendIcon` | Raw numeric code. |
+| Forecast rule code | `forecastRule` | Raw numeric identifier for the station's forecast rule; do not decode it into a description. |
+| Trend icon code | `trendIcon` | Raw numeric code for the station's trend icon; do not convert it to an icon or text description. |
 | High/low outdoor temperature | `highOutTemp`, `lowOutTemp` | Raw numeric values; the topics do not identify their units. |
 | Water temperature | `watertemp` | Raw numeric value; the topic does not identify its unit. |
 | Leaf temperature | `leafTemp1_C` | Source °C; use Home Assistant's temperature unit. |

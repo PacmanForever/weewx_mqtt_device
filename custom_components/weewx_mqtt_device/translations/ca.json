@@ -29,6 +29,7 @@
         "data": {
           "device_name": "Nom del dispositiu de l'estació",
           "topic_prefix": "Prefix dels tòpics MQTT",
+          "cleanup_stale_entities": "Netejar entitats obsoletes (sense actualitzacions durant més de 24 hores)",
           "unit_temperature": "Unitat de temperatura",
           "unit_distance": "Unitat de la base dels núvols",
           "unit_pressure": "Unitat de pressió atmosfèrica",
@@ -127,7 +128,7 @@
         "name": "Cop de vent"
       },
       "wind_direction_degrees": {
-        "name": "Direcció del vent en graus"
+        "name": "Direcció del vent (graus)"
       },
       "wind_direction": {
         "name": "Direcció del vent"
@@ -172,13 +173,13 @@
         "name": "Velocitat del vent de 10 minuts"
       },
       "wind_gust_direction": {
-        "name": "Direcció del cop de vent"
+        "name": "Direcció del cop de vent (graus)"
       },
       "wind_run": {
         "name": "Recorregut del vent"
       },
       "storm_rain": {
-        "name": "Pluja de la tempesta"
+        "name": "Pluja acumulada de l'episodi"
       },
       "rain_total": {
         "name": "Pluja total"
@@ -205,7 +206,7 @@
         "name": "Recepció del senyal"
       },
       "forecast_rule": {
-        "name": "Regla de previsió"
+        "name": "Codi de la regla de previsió"
       },
       "trend_icon": {
         "name": "Índex de tendència"

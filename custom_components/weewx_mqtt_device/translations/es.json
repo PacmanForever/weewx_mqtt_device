@@ -29,6 +29,7 @@
         "data": {
           "device_name": "Nombre del dispositivo de la estación",
           "topic_prefix": "Prefijo de los tópicos MQTT",
+          "cleanup_stale_entities": "Limpiar entidades obsoletas (sin actualizaciones durante más de 24 horas)",
           "unit_temperature": "Unidad de temperatura",
           "unit_distance": "Unidad de la base de las nubes",
           "unit_pressure": "Unidad de presión atmosférica",
@@ -127,7 +128,7 @@
         "name": "Racha de viento"
       },
       "wind_direction_degrees": {
-        "name": "Dirección del viento en grados"
+        "name": "Dirección del viento (grados)"
       },
       "wind_direction": {
         "name": "Dirección del viento"
@@ -172,13 +173,13 @@
         "name": "Velocidad del viento de 10 minutos"
       },
       "wind_gust_direction": {
-        "name": "Dirección de la racha de viento"
+        "name": "Dirección de la racha de viento (grados)"
       },
       "wind_run": {
         "name": "Recorrido del viento"
       },
       "storm_rain": {
-        "name": "Lluvia de la tormenta"
+        "name": "Lluvia acumulada del episodio"
       },
       "rain_total": {
         "name": "Lluvia total"
@@ -205,7 +206,7 @@
         "name": "Recepción de señal"
       },
       "forecast_rule": {
-        "name": "Regla de previsión"
+        "name": "Código de la regla de previsión"
       },
       "trend_icon": {
         "name": "Icono de tendencia"

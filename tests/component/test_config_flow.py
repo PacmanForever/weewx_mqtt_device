@@ -2,12 +2,16 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
 from typing import Any
+from unittest.mock import AsyncMock, patch
 
 import pytest
 from homeassistant.config_entries import SOURCE_USER
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant_custom_component.plugins import enable_custom_integrations
+from homeassistant.util import dt as dt_util
 from homeassistant.util.unit_system import (
     IMPERIAL_SYSTEM,
     METRIC_SYSTEM,
@@ -16,6 +20,7 @@ from homeassistant.util.unit_system import (
 
 from custom_components.weewx_mqtt_device.config_flow import _unit_schema
 from custom_components.weewx_mqtt_device.const import (
+    CONF_CLEANUP_STALE_ENTITIES,
     CONF_DEVICE_NAME,
     CONF_TOPIC_PREFIX,
     DOMAIN,
@@ -204,6 +209,95 @@ async def test_options_flow_saves_station_settings_and_units(
     assert entry.options["unit_temperature"] == "°F"
     assert entry.options["unit_wind_speed"] == "mph"
     assert "unit_wind_gust" not in entry.options
+
+
+@pytest.mark.asyncio
+async def test_options_flow_cleans_only_stale_entities_for_station(
+    hass, enable_custom_integrations
+):
+    """Cleanup removes stale or unavailable entities only for this station."""
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+    station_settings = {
+        CONF_DEVICE_NAME: "Station",
+        CONF_TOPIC_PREFIX: "weewx",
+        **_default_units(),
+    }
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        data={},
+        options=station_settings,
+        title="Station",
+        unique_id="station",
+    )
+    other_entry = MockConfigEntry(
+        domain=DOMAIN,
+        data={CONF_DEVICE_NAME: "Other", CONF_TOPIC_PREFIX: "other"},
+        unique_id="other",
+    )
+    entry.add_to_hass(hass)
+    other_entry.add_to_hass(hass)
+
+    registry = er.async_get(hass)
+    stale = registry.async_get_or_create(
+        "sensor",
+        DOMAIN,
+        "station_outdoor_temperature",
+        config_entry=entry,
+    )
+    recent = registry.async_get_or_create(
+        "sensor",
+        DOMAIN,
+        "station_humidity",
+        config_entry=entry,
+    )
+    unavailable = registry.async_get_or_create(
+        "sensor",
+        DOMAIN,
+        "station_storm_start",
+        config_entry=entry,
+    )
+    no_state = registry.async_get_or_create(
+        "sensor",
+        DOMAIN,
+        "station_no_state",
+        config_entry=entry,
+    )
+    other_station = registry.async_get_or_create(
+        "sensor",
+        DOMAIN,
+        "other_outdoor_temperature",
+        config_entry=other_entry,
+    )
+    old_timestamp = (dt_util.utcnow() - timedelta(hours=25)).timestamp()
+    hass.states.async_set(stale.entity_id, "20", timestamp=old_timestamp)
+    hass.states.async_set(other_station.entity_id, "20", timestamp=old_timestamp)
+    hass.states.async_set(recent.entity_id, "50")
+    hass.states.async_set(unavailable.entity_id, "unavailable")
+
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    user_input = {
+        **station_settings,
+        CONF_CLEANUP_STALE_ENTITIES: True,
+    }
+    with patch.object(
+        hass.config_entries,
+        "async_reload",
+        new=AsyncMock(),
+    ) as reload_entry:
+        result = await hass.config_entries.options.async_configure(
+            result["flow_id"],
+            user_input,
+        )
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert CONF_CLEANUP_STALE_ENTITIES not in result["data"]
+    assert registry.async_get(stale.entity_id) is None
+    assert registry.async_get(recent.entity_id) is not None
+    assert registry.async_get(unavailable.entity_id) is None
+    assert registry.async_get(no_state.entity_id) is not None
+    assert registry.async_get(other_station.entity_id) is not None
+    reload_entry.assert_awaited_once_with(entry.entry_id)
 
 
 @pytest.mark.asyncio

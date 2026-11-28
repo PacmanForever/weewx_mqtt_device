@@ -1,6 +1,6 @@
 # WeeWX MQTT Device
 
-> **BETA — v0.5.2:** This integration is in beta. Features and configuration may change; use it in production at your discretion and report issues through GitHub.
+> **BETA — v0.5.3:** This integration is in beta. Features and configuration may change; use it in production at your discretion and report issues through GitHub.
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://hacs.xyz/)
 [![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FPacmanForever%2Fweewx_mqtt_device%2Fmain%2Fcustom_components%2Fweewx_mqtt_device%2Fmanifest.json&query=%24.version&label=version)](https://github.com/PacmanForever/weewx_mqtt_device)
@@ -43,7 +43,7 @@ WeeWX must already publish the mapped observations to that broker. No WeeWX exte
 3. Enter a device name and the station's MQTT topic prefix. The default is `weewx`.
 4. Choose one output unit per measurement type during setup. Defaults follow Home Assistant's unit system; choose another unit to convert. Wind speed and gust share one unit; accumulated rain values also share one unit. Rain rate has a separate unit.
 5. Add another integration entry for each additional WeeWX station, using a distinct topic prefix.
-6. Adjust the device name, topic prefix, or unit selections later from the station's options. Values are converted from the source units in the mapping.
+6. Adjust the device name, topic prefix, or unit selections later from the station's options. Values are converted from the source units in the mapping. The options also include a one-time cleanup action for entities that are unavailable or have not reported in over 24 hours.
 
 The supplied mapping's suffixes are used beneath the prefix. For example, prefix `weewx/home` subscribes to `weewx/home/outTemp_C`. The prefix and unit selections are independent for each station. Home Assistant's integration controls can be used to edit or remove a station.
 
@@ -57,6 +57,8 @@ The publisher can send these values only when the corresponding sensor, station,
 
 Binary entities are limited to statuses published by WeeWX, such as battery and alarm states. The integration does not create calculated weather-condition binary sensors.
 
+Station health, station-time, alarm, and publisher-status entities are categorized as **Diagnostics** in Home Assistant: battery status, observation timestamps, sunrise and sunset times, signal reception, archive interval, console battery voltage, rain/inside/outside alarms, and the publisher's `delay`, `ptr`, `status`, and `usUnits` values. Weather measurements and forecast entities remain in the regular entity section.
+
 | Parameter | Topic suffix | Entity value, units, and processing |
 | --- | --- | --- |
 | Battery OK | `txBatteryStatus` | Binary sensor; `0` is off/not OK. |
@@ -64,7 +66,7 @@ Binary entities are limited to statuses published by WeeWX, such as battery and 
 | Observation time | `dateTime` | Unix timestamp, local time (`HH:MM:SS`). |
 | Sunrise / sunset | `sunrise`, `sunset` | Unix timestamps, displayed as local time (`HH:MM`). |
 | Cloud base | `cloudbase_meter` | Source metres; defaults to m in metric or ft in US customary; 0 decimals. |
-| Forecast icon index | `forecastIcon` | Numeric index; 0 decimals. |
+| Forecast icon code | `forecastIcon` | Raw numeric code for the forecast icon reported by the station; this integration does not turn it into an icon or text description. |
 | Outdoor temperature | `outTemp_C` | Source °C; defaults to the Home Assistant temperature unit; 1 decimal. |
 | Heat index / wind chill | `heatindex_C`, `windchill_C` | Source °C; use the shared Home Assistant temperature unit; 1 decimal. |
 | Outdoor humidity | `outHumidity` | Percent (`%`); 0 decimals. |
@@ -85,14 +87,15 @@ Binary entities are limited to statuses published by WeeWX, such as battery and 
 | 10-minute wind speed | `windSpeed10_kph` | Source km/h; use the shared wind-speed unit; 0 decimals. |
 | Wind gust direction | `windGustDir` | Degrees (`°`); 0 decimals. |
 | Wind run | `windrun_km` | Kilometres (`km`); 1 decimal. |
-| Storm rain | `stormRain_cm` | Source cm; defaults to mm in metric or inches in US customary; use the shared rain unit; 1 decimal. |
+| Rain in storm episode | `stormRain_cm` | Rain accumulated during the storm episode; source cm; defaults to mm in metric or inches in US customary; use the shared rain unit; 1 decimal. |
 | Total rain | `rainTotal` | Raw numeric value; the topic does not identify its unit. |
 | Evapotranspiration | `ET_cm` | Source cm; defaults to mm in metric or inches in US customary; use the shared rain unit; 1 decimal. |
 | Daily / monthly / yearly evapotranspiration | `dayET`, `monthET`, `yearET` | Raw numeric values; the topics do not identify their units; 1 decimal. |
 | Console battery voltage | `consBatteryVoltage_volt` | Volts (`V`); 2 decimals. |
 | Outdoor sensor battery status | `outTempBatteryStatus` | Raw numeric status code; 0 decimals. |
 | Signal reception | `rxCheckPercent` | Percent (`%`); 0 decimals. |
-| Forecast rule / trend icon | `forecastRule`, `trendIcon` | Raw numeric codes; 0 decimals. |
+| Forecast rule code | `forecastRule` | Raw numeric identifier for the station's forecast rule; its code is not decoded into a description by this integration. |
+| Trend icon code | `trendIcon` | Raw numeric code for the station's trend icon; not translated into an icon or text description. |
 | High / low outdoor temperature | `highOutTemp`, `lowOutTemp` | Raw numeric values; the topics do not identify their units; 1 decimal. |
 | Water temperature | `watertemp` | Raw numeric value; the topic does not identify its unit; 1 decimal. |
 | Leaf temperature | `leafTemp1_C` | Source °C; use the shared Home Assistant temperature unit; 1 decimal. |
@@ -104,6 +107,8 @@ Binary entities are limited to statuses published by WeeWX, such as battery and 
 Source units are identified by topic suffixes and used for parsing. New stations default to Home Assistant's system units: metric uses °C, m, hPa, mm, mm/h, and m/s; US customary uses °F, ft, inHg, in, in/h, and mph. Unit choices are stored per station, so changing Home Assistant's system units does not change existing stations. Fields whose topic names do not identify their units are kept raw and have no unit assigned. Wind compass labels are localized in Catalan, Spanish, or English according to Home Assistant's configured language; 0° and 360° mean north.
 
 The complete mapping and project requirements are also recorded in [REQUIREMENTS_TEMPLATE.md](REQUIREMENTS_TEMPLATE.md).
+
+Forecast-related codes are passed through as numeric values rather than interpreted. Their exact meanings depend on the station's forecast implementation; the [WeeWX Vantage driver](https://github.com/weewx/weewx/blob/master/src/weewx/drivers/vantage.py) identifies the source fields but does not provide a user-facing code legend here.
 
 ## Languages
 
@@ -124,4 +129,4 @@ CI combines unit and component coverage and enforces a minimum of 95%.
 
 GNU General Public License v3.0. See [LICENSE](LICENSE).
 
-**Release status: BETA — v0.5.2.**
+**Release status: BETA — v0.5.3.**

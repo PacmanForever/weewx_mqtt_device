@@ -12,6 +12,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.util.unit_system import UnitSystem
 from .const import (
+    CONF_CLEANUP_STALE_ENTITIES,
     CONF_DEVICE_NAME,
     CONF_TOPIC_PREFIX,
     DEFAULT_TOPIC_PREFIX,
@@ -20,6 +21,7 @@ from .const import (
     UNIT_CHOICES,
     normalize_unit_choice,
 )
+from .entity_cleanup import remove_stale_entities
 
 
 def _normalize_prefix(value: str) -> str:
@@ -180,6 +182,9 @@ class WeeWxOptionsFlow(config_entries.OptionsFlow):
         settings = {**self.config_entry.data, **self.config_entry.options}
         errors: dict[str, str] = {}
         if user_input is not None:
+            cleanup_stale_entities = user_input.pop(
+                CONF_CLEANUP_STALE_ENTITIES, False
+            )
             user_input[CONF_DEVICE_NAME] = user_input[CONF_DEVICE_NAME].strip()
             if not user_input[CONF_DEVICE_NAME]:
                 errors[CONF_DEVICE_NAME] = "invalid_device_name"
@@ -197,10 +202,20 @@ class WeeWxOptionsFlow(config_entries.OptionsFlow):
                 ):
                     errors[CONF_TOPIC_PREFIX] = "topic_prefix_in_use"
                 if not errors:
+                    options_changed = self.config_entry.options != user_input
+                    title_changed = (
+                        self.config_entry.title != user_input[CONF_DEVICE_NAME]
+                    )
                     self.hass.config_entries.async_update_entry(
                         self.config_entry,
                         title=user_input[CONF_DEVICE_NAME],
                     )
+                    if cleanup_stale_entities:
+                        remove_stale_entities(self.hass, self.config_entry)
+                        if not options_changed and not title_changed:
+                            await self.hass.config_entries.async_reload(
+                                self.config_entry.entry_id
+                            )
                     return self.async_create_entry(title="", data=user_input)
 
         schema: dict[vol.Marker, Any] = {
@@ -214,6 +229,9 @@ class WeeWxOptionsFlow(config_entries.OptionsFlow):
             ): str,
         }
         schema.update(_unit_schema(settings, self.hass.config.units))
+        schema[
+            vol.Optional(CONF_CLEANUP_STALE_ENTITIES, default=False)
+        ] = bool
         return self.async_show_form(
             step_id="init",
             data_schema=vol.Schema(schema),
