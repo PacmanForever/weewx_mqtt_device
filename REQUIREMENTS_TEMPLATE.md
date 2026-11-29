@@ -21,7 +21,7 @@ Project requirements for the WeeWX MQTT Home Assistant integration.
   - `render_readme`: `true`
 - **Translations**: Provide `strings.json` and translations for Catalan, Spanish, and English under `translations/`.
 - **CI validation**: Run HACS validation and Hassfest validation as separate checks; add tests appropriate to the codebase.
-- **README installation instructions**: Lead with finding the integration through HACS search, then document manual installation by copying `custom_components/<domain>/` into Home Assistant's `custom_components/` directory and restarting Home Assistant.
+- **README installation instructions**: Lead with Marketplace installation on Home Assistant 2026.11 or newer, note HACS installation for Home Assistant 2026.10 or older, and document manual installation by copying `custom_components/<domain>/` into Home Assistant's `custom_components/` directory and restarting Home Assistant.
 
 ## README requirements
 

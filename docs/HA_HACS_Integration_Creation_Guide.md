@@ -34,7 +34,7 @@ Add test jobs that match the project’s actual code and supported environments.
 
 ## README and installation
 
-Document how to install the integration from a HACS custom repository and how to install it manually by copying `custom_components/<domain>/` into Home Assistant's `custom_components/` directory, followed by a restart. Include the repository's documentation and issue links. Add status badges only for workflows or release information the project maintains.
+Document installation from the Home Assistant Marketplace for Home Assistant 2026.11 or newer, and from HACS for Home Assistant 2026.10 or older. Also document manual installation by copying `custom_components/<domain>/` into Home Assistant's `custom_components/` directory, followed by a restart. Include the repository's documentation and issue links. Add status badges only for workflows or release information the project maintains.
 
 ## Versioning and releases
 
