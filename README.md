@@ -25,10 +25,8 @@ WeeWX must already publish the mapped observations to that broker. No WeeWX exte
 
 ### HACS
 
-1. In HACS, open **Integrations**.
-2. Select the menu and choose **Custom repositories**.
-3. Add `https://github.com/PacmanForever/weewx_mqtt_device` with category **Integration**.
-4. Install **WeeWX MQTT Device** and restart Home Assistant.
+1. In HACS, search for **WeeWX MQTT Device** under **Integrations**.
+2. Open the integration, select **Download**, and restart Home Assistant.
 
 ### Manual
 
