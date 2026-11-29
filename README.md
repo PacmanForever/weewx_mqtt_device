@@ -117,17 +117,6 @@ Forecast-related codes are passed through as numeric values rather than interpre
 
 Configuration and entity names are available in Catalan, Spanish, and English. Compass direction labels follow Home Assistant's configured language.
 
-## Tests
-
-Run unit and component tests with:
-
-```bash
-python3 -m pip install -r requirements-test.txt
-python3 -m pytest -q tests/unit tests/component
-```
-
-CI combines unit and component coverage and enforces a minimum of 95%.
-
 ## License
 
 GNU General Public License v3.0. See [LICENSE](LICENSE).
