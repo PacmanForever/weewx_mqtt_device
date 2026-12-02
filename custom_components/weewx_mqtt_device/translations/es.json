@@ -71,10 +71,10 @@
         "name": "Hora de observación"
       },
       "sunrise": {
-        "name": "Salida del Sol"
+        "name": "Orto"
       },
       "sunset": {
-        "name": "Puesta del Sol"
+        "name": "Ocaso"
       },
       "cloud_base": {
         "name": "Altura de la base de las nubes"

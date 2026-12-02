@@ -6,7 +6,7 @@ Project requirements for the WeeWX MQTT Home Assistant integration.
 
 - **Display name**: WeeWX MQTT Device
 - **Domain**: `weewx_mqtt_device`
-- **Version**: `0.5.4` (GitHub tag/release `v0.5.4`)
+- **Version**: `0.5.5` (GitHub tag/release `v0.5.5`)
 - **Minimum supported Home Assistant version**: [TODO]
 - **Maintainers/code owners**: `@PacmanForever`
 
@@ -161,6 +161,6 @@ For the 16-point wind direction, use the mapping's sector boundaries after round
 
 ---
 
-**Last updated**: 2026-11-25
+**Last updated**: 2026-12-02
 **Maintained by**: @PacmanForever
 **Related document**: `docs/HA_HACS_Integration_Creation_Guide.md`

@@ -71,10 +71,10 @@
         "name": "Hora de l'observació"
       },
       "sunrise": {
-        "name": "Sortida del Sol"
+        "name": "Ortus"
       },
       "sunset": {
-        "name": "Posta del Sol"
+        "name": "Ocàs"
       },
       "cloud_base": {
         "name": "Altura de la base dels núvols"

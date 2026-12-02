@@ -56,3 +56,24 @@ class TranslationTests(unittest.TestCase):
             with self.subTest(path=path.name):
                 self.assertNotIn("{{", text)
                 self.assertNotIn("}}", text)
+
+    def test_sunrise_and_sunset_names_are_translated(self):
+        expected_names = {
+            "ca": ("Ortus", "Ocàs"),
+            "es": ("Orto", "Ocaso"),
+            "en": ("Sunrise", "Sunset"),
+        }
+
+        for language, (sunrise, sunset) in expected_names.items():
+            data = json.loads(
+                (INTEGRATION / "translations" / f"{language}.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            with self.subTest(language=language):
+                self.assertEqual(
+                    data["entity"]["sensor"]["sunrise"]["name"], sunrise
+                )
+                self.assertEqual(
+                    data["entity"]["sensor"]["sunset"]["name"], sunset
+                )

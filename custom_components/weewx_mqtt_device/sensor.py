@@ -92,6 +92,11 @@ class WeeWxSensor(SensorEntity):
         self._attr_force_update = observation.key == "rain_last_interval"
 
     @property
+    def suggested_object_id(self) -> str:
+        """Return the English observation key for the entity ID."""
+        return self._observation.key
+
+    @property
     def native_value(self) -> str | int | float | None:
         """Return the latest decoded value."""
         value = self._runtime.values.get(self._observation.key)

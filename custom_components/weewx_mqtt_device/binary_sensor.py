@@ -76,6 +76,11 @@ class WeeWxBinarySensor(BinarySensorEntity):
         }
 
     @property
+    def suggested_object_id(self) -> str:
+        """Return the English observation key for the entity ID."""
+        return self._observation.key
+
+    @property
     def is_on(self) -> bool | None:
         """Return the latest decoded binary value."""
         value = self._runtime.values.get(self._observation.key)

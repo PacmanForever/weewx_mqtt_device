@@ -239,6 +239,7 @@ def test_entities_use_station_device_metadata_and_force_rain_updates(hass):
     rain = next(item for item in OBSERVATIONS if item.key == "rain_last_interval")
     sensor = WeeWxSensor(runtime, entry, rain, settings)
     assert sensor.force_update
+    assert sensor.suggested_object_id == rain.key
     assert sensor.device_info["name"] == "Garden"
     assert sensor.device_info["model"] == "Weewx MQTT"
     assert sensor.device_info["manufacturer"] == "@pacmanforever"
@@ -246,6 +247,7 @@ def test_entities_use_station_device_metadata_and_force_rain_updates(hass):
 
     battery = next(item for item in OBSERVATIONS if item.kind == "binary")
     binary_sensor = WeeWxBinarySensor(runtime, entry, battery, settings)
+    assert binary_sensor.suggested_object_id == battery.key
     assert binary_sensor.entity_description.device_class.value == "battery"
     assert binary_sensor.entity_category is EntityCategory.DIAGNOSTIC
     assert not binary_sensor.available

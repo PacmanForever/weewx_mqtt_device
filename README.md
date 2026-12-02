@@ -1,6 +1,6 @@
 # WeeWX MQTT Device
 
-> **Stable release — v0.5.4.**
+> **Stable release — v0.5.5.**
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://hacs.xyz/)
 [![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FPacmanForever%2Fweewx_mqtt_device%2Fmain%2Fcustom_components%2Fweewx_mqtt_device%2Fmanifest.json&query=%24.version&label=version)](https://github.com/PacmanForever/weewx_mqtt_device)
@@ -115,7 +115,7 @@ Forecast-related codes are passed through as numeric values rather than interpre
 
 ## Languages
 
-Configuration and entity names are available in Catalan, Spanish, and English. Compass direction labels follow Home Assistant's configured language.
+Configuration and entity names are available in Catalan, Spanish, and English. Entity IDs use English observation keys regardless of the configured language. Sunrise and sunset are displayed as **Ortus** and **Ocàs** in Catalan, **Orto** and **Ocaso** in Spanish, and **Sunrise** and **Sunset** in English. Compass direction labels follow Home Assistant's configured language.
 
 ## License
 
