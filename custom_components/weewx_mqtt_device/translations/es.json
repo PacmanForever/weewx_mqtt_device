@@ -91,7 +91,7 @@
       "wind_chill": {
         "name": "Sensación térmica por frío"
       },
-      "humidity": {
+      "outdoor_humidity": {
         "name": "Humedad exterior"
       },
       "dew_point": {

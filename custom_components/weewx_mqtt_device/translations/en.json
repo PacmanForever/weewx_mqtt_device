@@ -91,7 +91,7 @@
       "wind_chill": {
         "name": "Wind chill"
       },
-      "humidity": {
+      "outdoor_humidity": {
         "name": "Outdoor humidity"
       },
       "dew_point": {

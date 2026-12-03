@@ -27,6 +27,10 @@ class MappingTests(unittest.TestCase):
             observation("outdoor_temperature").suffix,
             "outTemp_C",
         )
+        self.assertEqual(
+            observation("outdoor_humidity").suffix,
+            "outHumidity",
+        )
         self.assertEqual(observation("wind_direction").suffix, "windDir")
 
     def test_unit_settings_are_shared_by_type_and_keep_legacy_options(self):
@@ -161,7 +165,7 @@ class MappingTests(unittest.TestCase):
         self.assertFalse(decode_payload("0.0", observation("rain_alarm")))
         self.assertTrue(decode_payload("1.0", observation("rain_alarm")))
         self.assertEqual(
-            decode_payload("75.6", observation("humidity")),
+            decode_payload("75.6", observation("outdoor_humidity")),
             76,
         )
         unit_system_code = decode_payload("16.0", observation("unit_system_code"))

@@ -92,7 +92,7 @@ OBSERVATIONS = (
         device_class="temperature",
     ),
     Observation(
-        "humidity",
+        "outdoor_humidity",
         "outHumidity",
         default_unit="%",
         precision=0,
