@@ -4,8 +4,8 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://hacs.xyz/)
 [![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FPacmanForever%2Fweewx_mqtt_device%2Fmain%2Fcustom_components%2Fweewx_mqtt_device%2Fmanifest.json&query=%24.version&label=version)](https://github.com/PacmanForever/weewx_mqtt_device)
-[![Unit tests](https://github.com/PacmanForever/weewx_mqtt_device/actions/workflows/tests.yml/badge.svg?branch=main&job=unit&label=Unit%20tests)](https://github.com/PacmanForever/weewx_mqtt_device/actions/workflows/tests.yml)
-[![Component tests](https://github.com/PacmanForever/weewx_mqtt_device/actions/workflows/tests.yml/badge.svg?branch=main&job=component&label=Component%20tests)](https://github.com/PacmanForever/weewx_mqtt_device/actions/workflows/tests.yml)
+[![Unit tests](https://img.shields.io/github/actions/workflow/status/PacmanForever/weewx_mqtt_device/tests.yml?branch=main&job=Unit%20tests&label=Unit%20tests)](https://github.com/PacmanForever/weewx_mqtt_device/actions/workflows/tests.yml)
+[![Component tests](https://img.shields.io/github/actions/workflow/status/PacmanForever/weewx_mqtt_device/tests.yml?branch=main&job=Component%20tests&label=Component%20tests)](https://github.com/PacmanForever/weewx_mqtt_device/actions/workflows/tests.yml)
 [![HACS validation](https://github.com/PacmanForever/weewx_mqtt_device/actions/workflows/hacs.yml/badge.svg?branch=main)](https://github.com/PacmanForever/weewx_mqtt_device/actions/workflows/hacs.yml)
 [![Hassfest validation](https://github.com/PacmanForever/weewx_mqtt_device/actions/workflows/hassfest.yml/badge.svg?branch=main)](https://github.com/PacmanForever/weewx_mqtt_device/actions/workflows/hassfest.yml)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
