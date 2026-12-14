@@ -2,11 +2,11 @@
 
 > **Stable release — v0.5.6.**
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://hacs.xyz/)
+[![Marketplace Custom](https://img.shields.io/badge/Marketplace-Custom-orange.svg)](#marketplace-formerly-hacs)
 [![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FPacmanForever%2Fweewx_mqtt_device%2Fmain%2Fcustom_components%2Fweewx_mqtt_device%2Fmanifest.json&query=%24.version&label=Version)](https://github.com/PacmanForever/weewx_mqtt_device)
 [![Unit Tests](https://img.shields.io/github/actions/workflow/status/PacmanForever/weewx_mqtt_device/tests.yml?branch=main&job=Unit%20tests&label=Unit%20Tests)](https://github.com/PacmanForever/weewx_mqtt_device/actions/workflows/tests.yml)
 [![Component Tests](https://img.shields.io/github/actions/workflow/status/PacmanForever/weewx_mqtt_device/tests.yml?branch=main&job=Component%20tests&label=Component%20Tests)](https://github.com/PacmanForever/weewx_mqtt_device/actions/workflows/tests.yml)
-[![HACS Validation](https://img.shields.io/github/actions/workflow/status/PacmanForever/weewx_mqtt_device/hacs.yml?branch=main&label=HACS%20Validation)](https://github.com/PacmanForever/weewx_mqtt_device/actions/workflows/hacs.yml)
+[![Marketplace Validation](https://img.shields.io/github/actions/workflow/status/PacmanForever/weewx_mqtt_device/hacs.yml?branch=main&label=Marketplace%20Validation)](https://github.com/PacmanForever/weewx_mqtt_device/actions/workflows/hacs.yml)
 [![Hassfest Validation](https://img.shields.io/github/actions/workflow/status/PacmanForever/weewx_mqtt_device/hassfest.yml?branch=main&label=Hassfest%20Validation)](https://github.com/PacmanForever/weewx_mqtt_device/actions/workflows/hassfest.yml)
 [![License](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
 [![Coverage](https://img.shields.io/badge/Coverage-target%20%E2%89%A595%25-blue.svg)](#tests)
