@@ -54,9 +54,9 @@ The setup form asks for a station name, a literal MQTT topic prefix, and one out
 
 ![WeeWX MQTT Device setup form showing the station name, MQTT topic prefix, and unit selectors](docs/images/weewx-mqtt-device-setup.png)
 
-After an entry is created, Home Assistant lists the integration and reports its setup status. This example uses a synthetic station without a configured MQTT broker, so the card correctly shows that setup failed.
+Search for the integration on the Integrations page to see its device count.
 
-![Home Assistant integrations page showing the WeeWX MQTT Device card with setup failure](docs/images/weewx-mqtt-device-integration-card.png)
+![Home Assistant Integrations page filtered for WeeWX, showing WeeWX MQTT Device with one device](docs/images/weewx-mqtt-device-integration-card.png)
 
 ## Supported WeeWX parameters
 
