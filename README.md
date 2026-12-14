@@ -48,6 +48,16 @@ On Home Assistant 2026.10 or older, search for **WeeWX MQTT Device** in HACS.
 
 The supplied mapping's suffixes are used beneath the prefix. For example, prefix `weewx/home` subscribes to `weewx/home/outTemp_C`. The prefix and unit selections are independent for each station. Home Assistant's integration controls can be used to edit or remove a station.
 
+### Screenshots
+
+The setup form asks for a station name, a literal MQTT topic prefix, and one output unit for each measurement type.
+
+![WeeWX MQTT Device setup form showing the station name, MQTT topic prefix, and unit selectors](docs/images/weewx-mqtt-device-setup.png)
+
+After an entry is created, Home Assistant lists the integration and reports its setup status. This example uses a synthetic station without a configured MQTT broker, so the card correctly shows that setup failed.
+
+![Home Assistant integrations page showing the WeeWX MQTT Device card with setup failure](docs/images/weewx-mqtt-device-integration-card.png)
+
 ## Supported WeeWX parameters
 
 The integration subscribes to the fixed topic suffixes below under each station's configured prefix. For example, prefix `weewx/home` plus suffix `outTemp_C` subscribes to `weewx/home/outTemp_C`. Only these mapped parameters are supported; arbitrary unlisted WeeWX topics are not discovered automatically.
